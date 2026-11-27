@@ -68,18 +68,40 @@ class CompetitorCommentScraper:
 
         normalized = []
         for idx, item in enumerate(items):
-            normalized.append(
-                {
-                    "comment_id": str(item.get("id", f"apify_{idx}")),
-                    "competitor_handle": item.get("ownerUsername", "competitor"),
-                    "post_url": item.get("postUrl", "https://instagram.com"),
-                    "post_caption": item.get("postCaption", "Latest Interior Design Showcase"),
-                    "commenter_username": item.get("ownerUsername", f"user_{idx}"),
-                    "commenter_full_name": item.get("ownerFullName", ""),
-                    "comment_text": item.get("text", ""),
-                    "timestamp": item.get("timestamp", datetime.now(timezone.utc).isoformat()),
-                }
+            # Parse commenter username robustly across different Apify actor schemas
+            commenter = (
+                item.get("ownerUsername")
+                or (item.get("owner") if isinstance(item.get("owner"), dict) else {}).get("username")
+                or item.get("username")
+                or f"user_{idx}"
             )
+            full_name = (
+                item.get("ownerFullName")
+                or (item.get("owner") if isinstance(item.get("owner"), dict) else {}).get("full_name")
+                or item.get("fullName", "")
+            )
+            text = item.get("text") or item.get("comment") or item.get("caption", "")
+            comp_handle = (
+                item.get("postOwnerUsername")
+                or item.get("inputUrl", "").rstrip("/").split("/")[-1]
+                or (competitors[0]["handle"] if competitors else "competitor")
+            )
+            post_url = item.get("postUrl") or item.get("url") or "https://www.instagram.com"
+            caption = item.get("postCaption") or item.get("caption") or "Competitor Post"
+
+            if text.strip():
+                normalized.append(
+                    {
+                        "comment_id": str(item.get("id", f"apify_{idx}")),
+                        "competitor_handle": comp_handle.strip().lstrip("@"),
+                        "post_url": post_url,
+                        "post_caption": caption[:140],
+                        "commenter_username": commenter.strip().lstrip("@"),
+                        "commenter_full_name": full_name.strip(),
+                        "comment_text": text.strip(),
+                        "timestamp": item.get("timestamp", datetime.now(timezone.utc).isoformat()),
+                    }
+                )
         return normalized
 
     def _fetch_via_direct_ig(
