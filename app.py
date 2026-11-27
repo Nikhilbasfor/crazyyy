@@ -191,15 +191,18 @@ def run_server(port: int = 8050, open_browser: bool = False):
     STATIC_DIR.mkdir(exist_ok=True)
     ensure_pipeline_data()
 
-    server = HTTPServer(("127.0.0.1", port), LeadSniperDashboardHandler)
-    url = f"http://localhost:{port}"
+    # Cloud hosts (Render, Railway, Heroku) inject the PORT environment variable
+    # and require binding to 0.0.0.0 so external web traffic can connect.
+    cloud_port = int(os.environ.get("PORT", port))
+    server = HTTPServer(("0.0.0.0", cloud_port), LeadSniperDashboardHandler)
+    url = f"http://0.0.0.0:{cloud_port}"
     print(f"\n=======================================================")
     print(f" 🚀 LEADSNIPER AI — PHASE 4 WEB COMMAND CENTER LIVE!")
-    print(f" 👉 Open in your browser: {url}")
+    print(f" 👉 Running on port: {cloud_port}")
     print(f"=======================================================\n")
 
     if open_browser:
-        webbrowser.open(url)
+        webbrowser.open(f"http://localhost:{cloud_port}")
 
     try:
         server.serve_forever()
