@@ -1,0 +1,326 @@
+[
+  {
+    "lead_id": "lead_c_102",
+    "username": "priya.sharma.homes",
+    "full_name": "Priya Sharma",
+    "snatched_from": "@livspace",
+    "intent_score": 10,
+    "urgency_level": "HIGH",
+    "detected_location": "Bangalore",
+    "detected_requirement": "Full 3BHK Home Interior Setup",
+    "original_comment": "What is the approximate cost for this full 3BHK setup? We just got possession of our flat in Whitefield Bangalore and want to start work next month.",
+    "opening_dm": "Hi Priya! Saw your comment regarding Full 3BHK Home Interior Setup in Bangalore. Why wait around for a callback when you can get direct, bespoke service from Aura Luxury Interiors? Here's a quick intro to what we do: we specialize in Turnkey Home & Villa Interior Design in Bangalore and offer a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee. Would you be open to a quick chat so we can share an exact estimate for your space?",
+    "ig_dm_deep_link": "https://ig.me/m/priya.sharma.homes",
+    "ig_profile_link": "https://www.instagram.com/priya.sharma.homes/",
+    "outreach_status": "DM_SENT",
+    "dispatched_at": "2026-11-27T10:16:58.981914+00:00",
+    "mediation_status": "QUALIFIED_FOR_VOICE_PRECALL",
+    "phone_number": "+919845012345",
+    "extracted_notes": "Verified interest in Full 3BHK Home Interior Setup (Bangalore). Phone captured: +919845012345.",
+    "disqualification_reason": "",
+    "ai_reply": "Got it, thanks Priya! Our automated intake assistant will give you a quick 60-second pre-call on +919845012345 right now just to note down your exact room dimensions, budget range, and timeline so our lead director at Aura Luxury Interiors can get right back to you with your custom quote!",
+    "chat_history": [
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Hi Priya! Saw your comment regarding Full 3BHK Home Interior Setup in Bangalore. Why wait around for a callback when you can get direct, bespoke service from Aura Luxury Interiors? Here's a quick intro to what we do: we specialize in Turnkey Home & Villa Interior Design in Bangalore and offer a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee. Would you be open to a quick chat so we can share an exact estimate for your space?"
+      },
+      {
+        "sender": "BUYER",
+        "text": "Hi! Yes we are looking to start next month. Do you have an execution team in Whitefield and how fast can we see a quote?"
+      },
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Absolutely, Priya! For Full 3BHK Home Interior Setup in Bangalore, we provide a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee so you see the exact numbers upfront. To save you time typing back and forth, what's the best phone number to reach you on? Our automated AI coordinator will do a quick 60-second pre-call to take down your details so our owner can get right back to you with an accurate quote."
+      },
+      {
+        "sender": "BUYER",
+        "text": "That sounds super helpful. You can call me on 98450 12345."
+      },
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Got it, thanks Priya! Our automated intake assistant will give you a quick 60-second pre-call on +919845012345 right now just to note down your exact room dimensions, budget range, and timeline so our lead director at Aura Luxury Interiors can get right back to you with your custom quote!"
+      }
+    ],
+    "voice_qualification_status": "GOLDEN_QUALIFIED_LEAD",
+    "lead_grade": "A+",
+    "verified_scope": "It's an 1,850 sq.ft 3BHK flat in Prestige Whitefield. We need full modular kitchen, living area panelling, and 3 bedroom wardrobes.",
+    "verified_budget": "Our budget is around ₹22 Lakhs to ₹28 Lakhs for turnkey execution.",
+    "verified_timeline": "We get keys next week and want to start within 15 days",
+    "owner_callback_slot": "Best time for the owner to call me is today at 6:00 PM.",
+    "call_summary_bullets": [
+      "Confirmed scope: It's an 1,850 sq.ft 3BHK flat in Prestige Whitefield. We need full modular kitchen, living area panelling, and 3 bedroom wardrobes.",
+      "Verified budget: Our budget is around ₹22 Lakhs to ₹28 Lakhs for turnkey execution.",
+      "Timeline & Owner Callback: We get keys next week and want to start within 15 days | Best time for the owner to call me is today at 6:00 PM."
+    ],
+    "filter_reason": "",
+    "voice_call_duration_sec": 62,
+    "voice_transcript": [
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Hi Priya! This is the automated pre-call assistant for Aura Luxury Interiors. I'm calling for 60 seconds right after our Instagram chat to take down your details for Full 3BHK Home Interior Setup in Bangalore so our owner has everything ready before calling you back. First, could you confirm your property size and exact scope?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "It's an 1,850 sq.ft 3BHK flat in Prestige Whitefield. We need full modular kitchen, living area panelling, and 3 bedroom wardrobes."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Got it, noted! Second quick question: what is your rough budget range for this project?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "Our budget is around ₹22 Lakhs to ₹28 Lakhs for turnkey execution."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Perfect. And lastly, how soon are you looking to start, and what's the best time for our owner to call you back with your custom estimate?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "We get keys next week and want to start within 15 days | Best time for the owner to call me is today at 6:00 PM."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "All locked in, Priya! I've forwarded your complete project dossier straight to our owner at Aura Luxury Interiors, and they will call you at your requested slot with your 3D concept plan and cost breakdown. Talk soon!"
+      }
+    ],
+    "voice_completed_at": "2026-11-27T10:21:31.667911+00:00"
+  },
+  {
+    "lead_id": "lead_c_104",
+    "username": "vikram_oberoi_realty",
+    "full_name": "Vikram Oberoi",
+    "snatched_from": "@homelane_india",
+    "intent_score": 10,
+    "urgency_level": "HIGH",
+    "detected_location": "Gurgaon",
+    "detected_requirement": "4BHK Villa Turnkey Interior",
+    "original_comment": "I DMed you guys 4 days ago about doing turnkey interiors for my 4BHK villa in Gurgaon, still waiting for someone to share a quote or call back.",
+    "opening_dm": "Hi Vikram! Saw your comment regarding 4BHK Villa Turnkey Interior in Gurgaon. Why wait around for a callback when you can get direct, bespoke service from Aura Luxury Interiors? Here's a quick intro to what we do: we specialize in Turnkey Home & Villa Interior Design in Gurgaon and offer a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee. Would you be open to a quick chat so we can share an exact estimate for your space?",
+    "ig_dm_deep_link": "https://ig.me/m/vikram_oberoi_realty",
+    "ig_profile_link": "https://www.instagram.com/vikram_oberoi_realty/",
+    "outreach_status": "DM_SENT",
+    "dispatched_at": "2026-11-27T10:16:58.981932+00:00",
+    "mediation_status": "QUALIFIED_FOR_VOICE_PRECALL",
+    "phone_number": "+919811223344",
+    "extracted_notes": "Verified interest in 4BHK Villa Turnkey Interior (Gurgaon). Phone captured: +919811223344.",
+    "disqualification_reason": "",
+    "ai_reply": "Got it, thanks Vikram! Our automated intake assistant will give you a quick 60-second pre-call on +919811223344 right now just to note down your exact room dimensions, budget range, and timeline so our lead director at Aura Luxury Interiors can get right back to you with your custom quote!",
+    "chat_history": [
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Hi Vikram! Saw your comment regarding 4BHK Villa Turnkey Interior in Gurgaon. Why wait around for a callback when you can get direct, bespoke service from Aura Luxury Interiors? Here's a quick intro to what we do: we specialize in Turnkey Home & Villa Interior Design in Gurgaon and offer a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee. Would you be open to a quick chat so we can share an exact estimate for your space?"
+      },
+      {
+        "sender": "BUYER",
+        "text": "Finally someone responsive! Yes please, my number is +91 98112 23344. Let's get the details noted today."
+      },
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Got it, thanks Vikram! Our automated intake assistant will give you a quick 60-second pre-call on +919811223344 right now just to note down your exact room dimensions, budget range, and timeline so our lead director at Aura Luxury Interiors can get right back to you with your custom quote!"
+      }
+    ],
+    "voice_qualification_status": "GOLDEN_QUALIFIED_LEAD",
+    "lead_grade": "A+",
+    "verified_scope": "It's a 4,200 sq.ft 4BHK villa on Golf Course Road, Gurgaon. Need complete luxury interiors, Italian marble finish, lighting, and custom furniture.",
+    "verified_budget": "We have allocated ₹65 Lakhs to ₹80 Lakhs depending on material specs.",
+    "verified_timeline": "Ready to start immediately once 3D design is locked",
+    "owner_callback_slot": "Owner can call me tomorrow at 11:30 AM.",
+    "call_summary_bullets": [
+      "Confirmed scope: It's a 4,200 sq.ft 4BHK villa on Golf Course Road, Gurgaon. Need complete luxury interiors, Italian marble finish, lighting, and custom furniture.",
+      "Verified budget: We have allocated ₹65 Lakhs to ₹80 Lakhs depending on material specs.",
+      "Timeline & Owner Callback: Ready to start immediately once 3D design is locked | Owner can call me tomorrow at 11:30 AM."
+    ],
+    "filter_reason": "",
+    "voice_call_duration_sec": 55,
+    "voice_transcript": [
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Hi Vikram! This is the automated pre-call assistant for Aura Luxury Interiors. I'm calling for 60 seconds right after our Instagram chat to take down your details for 4BHK Villa Turnkey Interior in Gurgaon so our owner has everything ready before calling you back. First, could you confirm your property size and exact scope?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "It's a 4,200 sq.ft 4BHK villa on Golf Course Road, Gurgaon. Need complete luxury interiors, Italian marble finish, lighting, and custom furniture."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Got it, noted! Second quick question: what is your rough budget range for this project?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "We have allocated ₹65 Lakhs to ₹80 Lakhs depending on material specs."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Perfect. And lastly, how soon are you looking to start, and what's the best time for our owner to call you back with your custom estimate?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "Ready to start immediately once 3D design is locked | Owner can call me tomorrow at 11:30 AM."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "All locked in, Vikram! I've forwarded your complete project dossier straight to our owner at Aura Luxury Interiors, and they will call you at your requested slot with your 3D concept plan and cost breakdown. Talk soon!"
+      }
+    ],
+    "voice_completed_at": "2026-11-27T10:21:31.671133+00:00"
+  },
+  {
+    "lead_id": "lead_c_105",
+    "username": "sarah.jenkins.atx",
+    "full_name": "Sarah Jenkins",
+    "snatched_from": "@architecturaldigest",
+    "intent_score": 7,
+    "urgency_level": "HIGH",
+    "detected_location": "Austin",
+    "detected_requirement": "Living Room & Kitchen Remodeling",
+    "original_comment": "Does anyone know a design firm that executes this exact warm minimalist aesthetic in Austin or Dallas? Looking to remodel our living + kitchen area asap.",
+    "opening_dm": "Hi Sarah! Saw your comment regarding Living Room & Kitchen Remodeling in Austin. Why wait around for a callback when you can get direct, bespoke service from Aura Luxury Interiors? Here's a quick intro to what we do: we specialize in Turnkey Home & Villa Interior Design in Austin and offer a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee. Would you be open to a quick chat so we can share an exact estimate for your space?",
+    "ig_dm_deep_link": "https://ig.me/m/sarah.jenkins.atx",
+    "ig_profile_link": "https://www.instagram.com/sarah.jenkins.atx/",
+    "outreach_status": "DM_SENT",
+    "dispatched_at": "2026-11-27T10:16:58.981938+00:00",
+    "mediation_status": "QUALIFIED_FOR_VOICE_PRECALL",
+    "phone_number": "+15125550192",
+    "extracted_notes": "Verified interest in Living Room & Kitchen Remodeling (Austin). Phone captured: +15125550192.",
+    "disqualification_reason": "",
+    "ai_reply": "Got it, thanks Sarah! Our automated intake assistant will give you a quick 60-second pre-call on +15125550192 right now just to note down your exact room dimensions, budget range, and timeline so our lead director at Aura Luxury Interiors can get right back to you with your custom quote!",
+    "chat_history": [
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Hi Sarah! Saw your comment regarding Living Room & Kitchen Remodeling in Austin. Why wait around for a callback when you can get direct, bespoke service from Aura Luxury Interiors? Here's a quick intro to what we do: we specialize in Turnkey Home & Villa Interior Design in Austin and offer a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee. Would you be open to a quick chat so we can share an exact estimate for your space?"
+      },
+      {
+        "sender": "BUYER",
+        "text": "Yes I'd love an estimate for our Austin living + kitchen remodel! My cell is +1 512-555-0192."
+      },
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Got it, thanks Sarah! Our automated intake assistant will give you a quick 60-second pre-call on +15125550192 right now just to note down your exact room dimensions, budget range, and timeline so our lead director at Aura Luxury Interiors can get right back to you with your custom quote!"
+      }
+    ],
+    "voice_qualification_status": "GOLDEN_QUALIFIED_LEAD",
+    "lead_grade": "A+",
+    "verified_scope": "We have a 2,400 sq.ft home in Westlake Austin—looking for an open-concept kitchen island remodel and warm Mediterranean living room makeover.",
+    "verified_budget": "Our budget is between $45,000 and $60,000 USD.",
+    "verified_timeline": "Looking to start work in about 3 weeks",
+    "owner_callback_slot": "The director can call me today around 4:00 PM Central.",
+    "call_summary_bullets": [
+      "Confirmed scope: We have a 2,400 sq.ft home in Westlake Austin—looking for an open-concept kitchen island remodel and warm Mediterranean living room makeover.",
+      "Verified budget: Our budget is between $45,000 and $60,000 USD.",
+      "Timeline & Owner Callback: Looking to start work in about 3 weeks | The director can call me today around 4:00 PM Central."
+    ],
+    "filter_reason": "",
+    "voice_call_duration_sec": 59,
+    "voice_transcript": [
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Hi Sarah! This is the automated pre-call assistant for Aura Luxury Interiors. I'm calling for 60 seconds right after our Instagram chat to take down your details for Living Room & Kitchen Remodeling in Austin so our owner has everything ready before calling you back. First, could you confirm your property size and exact scope?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "We have a 2,400 sq.ft home in Westlake Austin—looking for an open-concept kitchen island remodel and warm Mediterranean living room makeover."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Got it, noted! Second quick question: what is your rough budget range for this project?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "Our budget is between $45,000 and $60,000 USD."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Perfect. And lastly, how soon are you looking to start, and what's the best time for our owner to call you back with your custom estimate?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "Looking to start work in about 3 weeks | The director can call me today around 4:00 PM Central."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "All locked in, Sarah! I've forwarded your complete project dossier straight to our owner at Aura Luxury Interiors, and they will call you at your requested slot with your 3D concept plan and cost breakdown. Talk soon!"
+      }
+    ],
+    "voice_completed_at": "2026-11-27T10:21:31.673825+00:00"
+  },
+  {
+    "lead_id": "lead_c_108",
+    "username": "tariq_al_mansoor",
+    "full_name": "Tariq Al Mansoor",
+    "snatched_from": "@architecturaldigest",
+    "intent_score": 10,
+    "urgency_level": "HIGH",
+    "detected_location": "Dubai",
+    "detected_requirement": "5-Bedroom Villa Turnkey Interior",
+    "original_comment": "Need a turnkey interior team in Dubai Hills for a 5-bedroom villa handover in 3 weeks. Can you DM portfolio and estimate?",
+    "opening_dm": "Hi Tariq! Saw your comment regarding 5-Bedroom Villa Turnkey Interior in Dubai. Why wait around for a callback when you can get direct, bespoke service from Aura Luxury Interiors? Here's a quick intro to what we do: we specialize in Turnkey Home & Villa Interior Design in Dubai and offer a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee. Would you be open to a quick chat so we can share an exact estimate for your space?",
+    "ig_dm_deep_link": "https://ig.me/m/tariq_al_mansoor",
+    "ig_profile_link": "https://www.instagram.com/tariq_al_mansoor/",
+    "outreach_status": "DM_SENT",
+    "dispatched_at": "2026-11-27T10:16:58.981944+00:00",
+    "mediation_status": "QUALIFIED_FOR_VOICE_PRECALL",
+    "phone_number": "+971504928811",
+    "extracted_notes": "Verified interest in 5-Bedroom Villa Turnkey Interior (Dubai). Phone captured: +971504928811.",
+    "disqualification_reason": "",
+    "ai_reply": "Got it, thanks Tariq! Our automated intake assistant will give you a quick 60-second pre-call on +971504928811 right now just to note down your exact room dimensions, budget range, and timeline so our lead director at Aura Luxury Interiors can get right back to you with your custom quote!",
+    "chat_history": [
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Hi Tariq! Saw your comment regarding 5-Bedroom Villa Turnkey Interior in Dubai. Why wait around for a callback when you can get direct, bespoke service from Aura Luxury Interiors? Here's a quick intro to what we do: we specialize in Turnkey Home & Villa Interior Design in Dubai and offer a Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee. Would you be open to a quick chat so we can share an exact estimate for your space?"
+      },
+      {
+        "sender": "BUYER",
+        "text": "Great, handover in Dubai Hills is in 3 weeks so we are moving fast. Call me on +971 50 492 8811."
+      },
+      {
+        "sender": "AI_MEDIATOR",
+        "text": "Got it, thanks Tariq! Our automated intake assistant will give you a quick 60-second pre-call on +971504928811 right now just to note down your exact room dimensions, budget range, and timeline so our lead director at Aura Luxury Interiors can get right back to you with your custom quote!"
+      }
+    ],
+    "voice_qualification_status": "GOLDEN_QUALIFIED_LEAD",
+    "lead_grade": "A+",
+    "verified_scope": "It's a 5-bedroom villa in Dubai Hills Estate, 5,800 sq.ft. Looking for full bespoke joinery, walk-in closets, and luxury majlis + living design.",
+    "verified_budget": "Budget is AED 350,000 to AED 450,000.",
+    "verified_timeline": "Handover is in 3 weeks so we want design started immediately",
+    "owner_callback_slot": "Owner can call me today at 7:00 PM Dubai time.",
+    "call_summary_bullets": [
+      "Confirmed scope: It's a 5-bedroom villa in Dubai Hills Estate, 5,800 sq.ft. Looking for full bespoke joinery, walk-in closets, and luxury majlis + living design.",
+      "Verified budget: Budget is AED 350,000 to AED 450,000.",
+      "Timeline & Owner Callback: Handover is in 3 weeks so we want design started immediately | Owner can call me today at 7:00 PM Dubai time."
+    ],
+    "filter_reason": "",
+    "voice_call_duration_sec": 64,
+    "voice_transcript": [
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Hi Tariq! This is the automated pre-call assistant for Aura Luxury Interiors. I'm calling for 60 seconds right after our Instagram chat to take down your details for 5-Bedroom Villa Turnkey Interior in Dubai so our owner has everything ready before calling you back. First, could you confirm your property size and exact scope?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "It's a 5-bedroom villa in Dubai Hills Estate, 5,800 sq.ft. Looking for full bespoke joinery, walk-in closets, and luxury majlis + living design."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Got it, noted! Second quick question: what is your rough budget range for this project?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "Budget is AED 350,000 to AED 450,000."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "Perfect. And lastly, how soon are you looking to start, and what's the best time for our owner to call you back with your custom estimate?"
+      },
+      {
+        "speaker": "BUYER",
+        "text": "Handover is in 3 weeks so we want design started immediately | Owner can call me today at 7:00 PM Dubai time."
+      },
+      {
+        "speaker": "AI_VOICE_AGENT",
+        "text": "All locked in, Tariq! I've forwarded your complete project dossier straight to our owner at Aura Luxury Interiors, and they will call you at your requested slot with your 3D concept plan and cost breakdown. Talk soon!"
+      }
+    ],
+    "voice_completed_at": "2026-11-27T10:21:31.679465+00:00"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "client_profile": {
+    "company_name": "Aura Luxury Interiors",
+    "niche": "Turnkey Home & Villa Interior Design",
+    "target_locations": ["Dubai", "Mumbai", "Bangalore", "Delhi NCR", "Austin"],
+    "core_offer": "Free 3D Room Concept & Same-Day Cost Breakdown with 45-Day Delivery Guarantee",
+    "unique_advantage": "Direct bespoke design team with transparent pricing and zero wait-list delays",
+    "tone": "Warm, classy, helpful, and executive (never trash-talk competitors)"
+  },
+  "competitors": [
+    {
+      "handle": "livspace",
+      "platform": "instagram",
+      "category": "Mass Market Interior Design",
+      "notes": "High comment volume of homeowners asking for 2BHK/3BHK quotes and city availability"
+    },
+    {
+      "handle": "homelane_india",
+      "platform": "instagram",
+      "category": "Modular Kitchen & Interiors",
+      "notes": "Frequent unanswered pricing queries in comments"
+    },
+    {
+      "handle": " architecturaldigest",
+      "platform": "instagram",
+      "category": "Luxury Design Showcase",
+      "notes": "High-net-worth buyers asking who can build similar styles in their city"
+    }
+  ],
+  "filter_settings": {
+    "min_intent_score": 7,
+    "lookback_hours": 48,
+    "max_comments_per_post": 100
+  }
+}

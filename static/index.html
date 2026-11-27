@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadSniper AI — Command Center & Golden Leads CRM</title>
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg-card: #101624;
+      --bg-card-hover: #151d30;
+      --border: #1f2a44;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.22);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --purple: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #111b33 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 32px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 11, 18, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .brand-title h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-weight: 700;
+    }
+
+    .brand-title p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-green:hover {
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 26px 32px;
+    }
+
+    /* Funnel Metrics Bar */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card .step-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .metric-card .value {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .metric-card .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(139, 92, 246, 0.18));
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Golden Lead Cards */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .section-header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .golden-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(610px, 1fr));
+      gap: 18px;
+    }
+
+    .lead-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .lead-card:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+    }
+
+    .lead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .buyer-info h3 {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grade-badge {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .snatched-tag {
+      font-size: 12px;
+      color: var(--amber);
+      background: var(--amber-bg);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: rgba(8, 11, 18, 0.55);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 42, 68, 0.8);
+    }
+
+    .spec-box .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .spec-box .val {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .spec-box .val.budget {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .spec-box .val.callback {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    select.status-select {
+      background: #0b101d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    table.data-table th {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(31, 42, 68, 0.6);
+      vertical-align: top;
+    }
+
+    /* Forms & Tester */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090d16;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    textarea.form-control {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    /* Chat UI */
+    .chat-window {
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-bubble {
+      max-width: 78%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .msg-ai {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(37, 99, 235, 0.16));
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    .msg-buyer {
+      align-self: flex-end;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    .chat-input-bar {
+      padding: 12px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .pill-discard {
+      background: var(--red-bg);
+      color: var(--red);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pill-hot {
+      background: var(--green-bg);
+      color: var(--green);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .golden-grid { grid-template-columns: 1fr; }
+      .split-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">⚡</div>
+      <div class="brand-title">
+        <h1>
+          LEADSNIPER AI
+          <span class="live-pill">● AUTONOMOUS ENGINE READY</span>
+        </h1>
+        <p id="clientSubtitle">Loading client profile...</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a href="/api/export-csv" class="btn btn-green">📥 Export Golden Leads CSV (Google Sheets)</a>
+      <button class="btn btn-primary" onclick="switchTab('tab-phase1')">+ Snipe Live Comment</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Funnel Conversion Metrics -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="step-tag">Phase 1 • Competitor Radar</div>
+        <div class="value" id="m-scanned">10</div>
+        <div class="sub" id="m-scanned-sub">4 junk/spam comments blocked</div>
+      </div>
+      <div class="metric-card">
+        <div class="step-tag">Phase 1 • High-Intent Snatched</div>
+        <div class="value" style="color: var(--amber);" id="m-snatched">6</div>
+        <div class="sub">Score 7+/10 commercial buyers</div>
+      </div>
+      <div class="metric-card">
+        <div class="step-tag">Phase 2 • In-DM AI Mediator</div>
+        <div class="value" style="color: var(--accent);" id="m-phones">5</div>
+        <div class="sub" id="m-phones-sub">Verified phones • 1 browser filtered</div>
+      </div>
+      <div class="metric-card">
+        <div class="step-tag">Phase 3 & 4 • Golden Leads List</div>
+        <div class="value" style="color: var(--green);" id="m-golden">4</div>
+        <div class="sub">Voice-verified • 0% Sales Rejection</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-golden" onclick="switchTab('tab-golden')">
+        🏆 Phase 4: "Golden List" Owner CRM
+      </button>
+      <button class="tab-btn" data-tab="tab-phase1" onclick="switchTab('tab-phase1')">
+        📡 Phase 1: Competitor Comment Radar
+      </button>
+      <button class="tab-btn" data-tab="tab-phase2" onclick="switchTab('tab-phase2')">
+        💬 Phase 2: In-DM AI Chat Mediator
+      </button>
+      <button class="tab-btn" data-tab="tab-phase3" onclick="switchTab('tab-phase3')">
+        📞 Phase 3: 60s AI Voice Pre-Call Studio
+      </button>
+      <button class="tab-btn" data-tab="tab-settings" onclick="switchTab('tab-settings')">
+        ⚙️ Client & Competitor Config
+      </button>
+    </nav>
+
+    <!-- TAB 1: GOLDEN LEADS CRM (PHASE 4) -->
+    <section id="tab-golden" class="tab-pane active">
+      <div class="section-header">
+        <div>
+          <h2>The "Golden List" — Voice-Verified High-Ticket Buyers</h2>
+          <p>Every buyer below was snatched from a competitor's comments, qualified in Instagram DMs, and completed the 60-second AI Voice Pre-Call.</p>
+        </div>
+      </div>
+      <div class="golden-grid" id="goldenGrid"></div>
+    </section>
+
+    <!-- TAB 2: PHASE 1 COMPETITOR COMMENT RADAR -->
+    <section id="tab-phase1" class="tab-pane">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h3 style="margin-bottom: 6px; font-size: 16px;">⚡ Live Comment Snipe Tester</h3>
+          <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 16px;">
+            Paste any real or sample comment from a competitor's Instagram post to test how Phase 1 scores intent and writes the first DM.
+          </p>
+          <div class="form-group">
+            <label>Competitor Instagram Handle</label>
+            <input type="text" id="testComp" class="form-control" value="@livspace" />
+          </div>
+          <div class="form-group">
+            <label>Commenter Username & Name</label>
+            <input type="text" id="testUser" class="form-control" value="@kabir_kapoor_mumbai" />
+          </div>
+          <div class="form-group">
+            <label>Comment Left on Competitor's Post</label>
+            <textarea id="testComment" class="form-control">What is the cost for a luxury 3BHK interior setup in Worli Mumbai? We get possession in 2 weeks and want to finalize asap.</textarea>
+          </div>
+          <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="testLiveComment()">
+            🎯 Analyze Buying Intent & Write Classy DM
+          </button>
+          <div id="liveTestResult" style="margin-top: 16px;"></div>
+        </div>
+
+        <div>
+          <div class="section-header">
+            <div>
+              <h2>Live Competitor Comment Stream (Snatched vs. Filtered Junk)</h2>
+              <p>95% of social noise is blocked automatically; only commercial buyers trigger first-contact DMs.</p>
+            </div>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Status / Score</th>
+                  <th>Commenter</th>
+                  <th>Competitor</th>
+                  <th>Comment & Extracted Intent</th>
+                  <th>Generated First-Contact DM / Action</th>
+                </tr>
+              </thead>
+              <tbody id="phase1TableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHASE 2 IN-DM AI MEDIATOR -->
+    <section id="tab-phase2" class="tab-pane">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h3 style="margin-bottom: 8px; font-size: 16px;">Snatched Buyers in DM Queue</h3>
+          <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 14px;">
+            Click any snatched buyer below to inspect their DM thread or roleplay as the buyer live!
+          </p>
+          <div id="dmLeadList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <div class="chat-window">
+          <div class="chat-header">
+            <div>
+              <strong id="activeChatTitle">Select a buyer</strong>
+              <div style="font-size: 12px; color: var(--muted);" id="activeChatSub"></div>
+            </div>
+            <div id="activeChatBadge"></div>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="chat-input-bar">
+            <input
+              type="text"
+              id="chatInput"
+              class="form-control"
+              placeholder="Roleplay as this Instagram buyer: ask a question, give a phone number (e.g. +91 98201 11223), or say 'no budget'..."
+              onkeydown="if(event.key==='Enter') sendLiveDMReply()"
+            />
+            <button class="btn btn-primary" onclick="sendLiveDMReply()">Send Reply</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PHASE 3 VOICE PRE-CALL STUDIO -->
+    <section id="tab-phase3" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2>Phase 3: 60-Second AI Voice Pre-Call Mediator</h2>
+          <p>Click "🔊 Play Voice Pre-Call Audio" on any call below to hear the AI Pre-Call Assistant qualify the buyer and filter out low-budget repairs.</p>
+        </div>
+        <button class="btn" onclick="stopSpeech()">⏹ Stop Audio Playback</button>
+      </div>
+      <div class="golden-grid" id="voiceCallsGrid"></div>
+    </section>
+
+    <!-- TAB 5: CLIENT & COMPETITOR SETTINGS -->
+    <section id="tab-settings" class="tab-pane">
+      <div class="panel-box" style="max-width: 780px;">
+        <h2 style="margin-bottom: 6px; font-size: 19px;">Switch Client Niche or Add Competitors</h2>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px;">
+          Want to pitch an Immigration Lawyer in Canada, a MedSpa in Texas, a Real Estate Developer in Dubai, or an Interior Studio in Mumbai? Update the profile below and click Save!
+        </p>
+        <div class="form-group">
+          <label>Client Company Name</label>
+          <input type="text" id="cfgCompany" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Niche / Industry</label>
+          <input type="text" id="cfgNiche" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Core Offer (Hook Value)</label>
+          <input type="text" id="cfgOffer" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Competitor Instagram Handles (Comma-separated)</label>
+          <input type="text" id="cfgCompetitors" class="form-control" />
+        </div>
+        <button class="btn btn-primary" onclick="saveClientConfig()">
+          💾 Save Configuration & Re-Run Full Pipeline
+        </button>
+        <span id="saveMsg" style="margin-left: 12px; font-size: 13px; color: var(--green);"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Transcript Modal -->
+  <div class="modal-backdrop" id="transcriptModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 id="modalTitle">Full Lead Dossier & Transcripts</h3>
+        <button class="btn" onclick="closeModal()">✕ Close</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    let APP_STATE = null;
+    let ACTIVE_DM_LEAD = null;
+
+    async function loadState() {
+      const res = await fetch('/api/state');
+      APP_STATE = await res.json();
+      renderDashboard();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderDashboard() {
+      const { config, metrics, phase1_all_comments, phase3_all_voice, phase3_golden_leads } = APP_STATE;
+      const client = config.client_profile || {};
+      const comps = (config.competitors || []).map(c => '@' + c.handle.trim()).join(', ');
+
+      document.getElementById('clientSubtitle').innerHTML =
+        `Active Client: <strong style="color:#fff">${client.company_name}</strong> (${client.niche}) • Monitoring: <span style="color:var(--accent)">${comps}</span>`;
+
+      // Funnel Metrics
+      document.getElementById('m-scanned').textContent = metrics.total_comments_scanned;
+      document.getElementById('m-scanned-sub').textContent = `${metrics.junk_filtered_phase1} junk/spam comments blocked`;
+      document.getElementById('m-snatched').textContent = metrics.hot_buyers_snatched;
+      document.getElementById('m-phones').textContent = metrics.phones_captured_phase2;
+      document.getElementById('m-phones-sub').textContent = `Verified phones • ${metrics.dm_filtered_phase2} window-shopper filtered`;
+      document.getElementById('m-golden').textContent = metrics.golden_leads_delivered;
+
+      // Render Tab 1: Golden Leads
+      const goldenGrid = document.getElementById('goldenGrid');
+      goldenGrid.innerHTML = phase3_golden_leads.map((lead, idx) => `
+        <div class="lead-card">
+          <div class="lead-top">
+            <div class="buyer-info">
+              <h3>
+                <span class="grade-badge">GRADE ${lead.lead_grade || 'A+'}</span>
+                ${lead.full_name}
+                <span style="font-weight:500; color:var(--muted); font-size:14px;">(@${lead.username})</span>
+              </h3>
+              <div style="font-size:13.5px; color:var(--accent); font-weight:700; margin-top:4px;">
+                📞 Verified Phone: ${lead.phone_number} • 📍 ${lead.detected_location}
+              </div>
+            </div>
+            <span class="snatched-tag">Snatched from ${lead.snatched_from}</span>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="label">Verified Project Scope (60s Pre-Call)</div>
+              <div class="val">${lead.verified_scope}</div>
+            </div>
+            <div class="spec-box">
+              <div class="label">Verified Budget Range</div>
+              <div class="val budget">${lead.verified_budget}</div>
+            </div>
+            <div class="spec-box">
+              <div class="label">Project Start Timeline</div>
+              <div class="val">${lead.verified_timeline}</div>
+            </div>
+            <div class="spec-box">
+              <div class="label">Owner Callback Slot</div>
+              <div class="val callback">⏰ ${lead.owner_callback_slot}</div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="playVoiceCall(${idx}, true)">
+                🔊 Play 60s Pre-Call Audio
+              </button>
+              <button class="btn" onclick="openDossierModal(${idx})">
+                📜 Full DM & Call Dossier
+              </button>
+              <a href="${lead.ig_dm_deep_link}" target="_blank" class="btn">
+                💬 Open IG DM
+              </a>
+            </div>
+            <select class="status-select" onchange="updateDealStatus('${lead.username}', this.value)">
+              <option value="Ready for Owner Callback" ${lead.deal_status === 'Ready for Owner Callback' ? 'selected' : ''}>🟢 Ready for Owner Callback</option>
+              <option value="Owner Called — Proposal Sent" ${lead.deal_status === 'Owner Called — Proposal Sent' ? 'selected' : ''}>🟡 Owner Called — Proposal Sent</option>
+              <option value="Deal Closed 💰" ${lead.deal_status === 'Deal Closed 💰' ? 'selected' : ''}>🏆 Deal Closed 💰</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Tab 2: Phase 1 All Comments Table
+      const p1Body = document.getElementById('phase1TableBody');
+      p1Body.innerHTML = phase1_all_comments.map(c => {
+        const isHot = c.intent_score >= 7;
+        return `
+          <tr>
+            <td>
+              <span class="${isHot ? 'pill-hot' : 'pill-discard'}">
+                ${isHot ? '🔥 SNATCHED (' + c.intent_score + '/10)' : '✖ BLOCKED (' + c.intent_score + '/10)'}
+              </span>
+              <div style="font-size:11px; color:var(--muted); margin-top:4px;">${c.intent_category}</div>
+            </td>
+            <td>
+              <strong>@${c.commenter_username}</strong>
+              <div style="font-size:12px; color:var(--muted);">${c.commenter_full_name || ''}</div>
+            </td>
+            <td style="color:var(--amber); font-weight:600;">@${c.competitor_handle}</td>
+            <td>
+              <div style="font-style:italic; margin-bottom:6px;">"${c.comment_text}"</div>
+              ${isHot ? `<div style="font-size:12px; color:var(--accent);">📍 <strong>${c.detected_location}</strong> • ${c.detected_requirement}</div>` : `<div style="font-size:12px; color:var(--muted);">${c.reasoning}</div>`}
+            </td>
+            <td>
+              ${isHot ? `
+                <div style="font-size:12.5px; background:#090d16; padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:8px;">
+                  "${c.dm_hook}"
+                </div>
+                <a href="https://ig.me/m/${c.commenter_username}" target="_blank" class="btn btn-green" style="padding:6px 12px; font-size:12px;">
+                  👉 1-Click Send on Instagram
+                </a>
+              ` : '<span style="color:var(--muted); font-size:12px;">Ignored automatically</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render Tab 3: Phase 2 DM Mediator List
+      const dmList = document.getElementById('dmLeadList');
+      const allVoiceAndDm = phase3_all_voice.length ? phase3_all_voice : APP_STATE.phase2_voice_queue;
+      dmList.innerHTML = APP_STATE.phase1_hot_leads.map((hl, i) => {
+        const matched = allVoiceAndDm.find(v => v.username === hl.commenter_username);
+        const phone = matched ? matched.phone_number : '';
+        return `
+          <button class="btn" style="justify-content:space-between; width:100%; text-align:left;" onclick="selectDMLead(${i})">
+            <div>
+              <strong>@${hl.commenter_username}</strong>
+              <div style="font-size:11.5px; color:var(--muted);">${hl.detected_location} • ${hl.detected_requirement}</div>
+            </div>
+            <span class="${phone ? 'pill-hot' : 'pill-discard'}">${phone ? '📞 ' + phone : 'Test Chat'}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (!ACTIVE_DM_LEAD && APP_STATE.phase1_hot_leads.length) {
+        selectDMLead(0);
+      }
+
+      // Render Tab 4: Phase 3 Voice Pre-Call Studio
+      const voiceGrid = document.getElementById('voiceCallsGrid');
+      voiceGrid.innerHTML = phase3_all_voice.map((v, idx) => {
+        const isGolden = v.voice_qualification_status === 'GOLDEN_QUALIFIED_LEAD';
+        return `
+          <div class="lead-card" style="border-color: ${isGolden ? 'rgba(16,185,129,0.4)' : 'rgba(244,63,94,0.4)'}">
+            <div class="lead-top">
+              <div>
+                <h3>
+                  <span class="${isGolden ? 'pill-hot' : 'pill-discard'}">
+                    ${isGolden ? '✔ PASSED PRE-CALL (GRADE ' + v.lead_grade + ')' : '✖ FILTERED ON VOICE CALL'}
+                  </span>
+                  ${v.full_name} (${v.phone_number})
+                </h3>
+                <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">
+                  Snatched from ${v.snatched_from} • Call Duration: ${v.voice_call_duration_sec}s
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="playVoiceCall(${idx}, false)">
+                🔊 Play Voice Pre-Call Audio
+              </button>
+            </div>
+            <div style="background:#090d16; border:1px solid var(--border); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; max-height:270px; overflow-y:auto;">
+              ${(v.voice_transcript || []).map(t => `
+                <div style="font-size:13px; line-height:1.45;">
+                  <strong style="color:${t.speaker === 'AI_VOICE_AGENT' ? 'var(--accent)' : 'var(--amber)'}">
+                    ${t.speaker === 'AI_VOICE_AGENT' ? '🤖 AI Pre-Call Assistant:' : '🗣️ ' + v.full_name + ':'}
+                  </strong>
+                  ${t.text}
+                </div>
+              `).join('')}
+            </div>
+            <div style="font-size:13px; color:${isGolden ? 'var(--green)' : 'var(--red)'}; font-weight:700;">
+              ${isGolden
+                ? `★ Delivered to Owner Dossier • Budget: ${v.verified_budget} • Callback: ${v.owner_callback_slot}`
+                : `🛡 Blocked from Owner Calendar: ${v.filter_reason} (Saved sales team from rejection!)`}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Populate Settings Form
+      document.getElementById('cfgCompany').value = client.company_name || '';
+      document.getElementById('cfgNiche').value = client.niche || '';
+      document.getElementById('cfgOffer').value = client.core_offer || '';
+      document.getElementById('cfgCompetitors').value = (config.competitors || []).map(c => c.handle.trim()).join(', ');
+    }
+
+    async function testLiveComment() {
+      const box = document.getElementById('liveTestResult');
+      box.innerHTML = '<div style="color:var(--accent); font-size:13px;">Analyzing comment with AI Intent Classifier...</div>';
+      const res = await fetch('/api/analyze-comment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          competitor_handle: document.getElementById('testComp').value,
+          username: document.getElementById('testUser').value,
+          full_name: document.getElementById('testUser').value.replace('@', '').split('_')[0],
+          comment_text: document.getElementById('testComment').value
+        })
+      });
+      const { result } = await res.json();
+      const isHot = result.intent_score >= 7;
+      box.innerHTML = `
+        <div style="padding:14px; border-radius:12px; background:#090d16; border:1px solid ${isHot ? 'var(--green)' : 'var(--red)'}">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span class="${isHot ? 'pill-hot' : 'pill-discard'}">
+              ${isHot ? '🔥 HIGH BUYING INTENT (' + result.intent_score + '/10)' : '✖ FILTERED OUT (' + result.intent_score + '/10)'}
+            </span>
+            <span style="font-size:12px; color:var(--muted);">${result.intent_category}</span>
+          </div>
+          <div style="font-size:12.5px; margin-bottom:8px;">
+            <strong>Location:</strong> ${result.detected_location} • <strong>Need:</strong> ${result.detected_requirement}
+          </div>
+          ${isHot ? `
+            <div style="font-size:12.5px; color:var(--text); background:var(--bg-card); padding:10px; border-radius:8px; border:1px solid var(--border);">
+              <strong>Generated Classy First-Contact DM:</strong><br/>"${result.dm_hook}"
+            </div>
+          ` : `<div style="font-size:12.5px; color:var(--muted);">${result.reasoning}</div>`}
+        </div>
+      `;
+    }
+
+    function selectDMLead(index) {
+      const rawLead = APP_STATE.phase1_hot_leads[index];
+      const existingVoice = (APP_STATE.phase2_voice_queue || []).find(v => v.username === rawLead.commenter_username);
+
+      if (existingVoice && existingVoice.chat_history) {
+        ACTIVE_DM_LEAD = JSON.parse(JSON.stringify(existingVoice));
+      } else {
+        ACTIVE_DM_LEAD = {
+          username: rawLead.commenter_username,
+          full_name: rawLead.commenter_full_name || rawLead.commenter_username,
+          snatched_from: '@' + rawLead.competitor_handle,
+          detected_location: rawLead.detected_location,
+          detected_requirement: rawLead.detected_requirement,
+          opening_dm: rawLead.dm_hook,
+          mediation_status: 'AWAITING_PHONE_NUMBER',
+          phone_number: '',
+          chat_history: [
+            { sender: 'AI_MEDIATOR', text: rawLead.dm_hook }
+          ]
+        };
+      }
+      renderChatWindow();
+    }
+
+    function renderChatWindow() {
+      if (!ACTIVE_DM_LEAD) return;
+      document.getElementById('activeChatTitle').textContent =
+        `Instagram DM — @${ACTIVE_DM_LEAD.username} (${ACTIVE_DM_LEAD.full_name})`;
+      document.getElementById('activeChatSub').textContent =
+        `Snatched from ${ACTIVE_DM_LEAD.snatched_from} • ${ACTIVE_DM_LEAD.detected_location} • ${ACTIVE_DM_LEAD.detected_requirement}`;
+
+      const status = ACTIVE_DM_LEAD.mediation_status;
+      document.getElementById('activeChatBadge').innerHTML =
+        status === 'QUALIFIED_FOR_VOICE_PRECALL'
+          ? `<span class="pill-hot">✔ Phone Captured: ${ACTIVE_DM_LEAD.phone_number}</span>`
+          : status === 'DISQUALIFIED_IN_DM'
+          ? `<span class="pill-discard">✖ Filtered Out in DM</span>`
+          : `<span class="snatched-tag">Awaiting Phone Number</span>`;
+
+      const container = document.getElementById('chatMessages');
+      container.innerHTML = (ACTIVE_DM_LEAD.chat_history || []).map(m => `
+        <div class="msg-bubble ${m.sender === 'AI_MEDIATOR' ? 'msg-ai' : 'msg-buyer'}">
+          <div style="font-size:11px; font-weight:700; margin-bottom:4px; color:${m.sender === 'AI_MEDIATOR' ? 'var(--accent)' : 'var(--amber)'}">
+            ${m.sender === 'AI_MEDIATOR' ? '🤖 LeadSniper AI Mediator' : '👤 @' + ACTIVE_DM_LEAD.username}
+          </div>
+          ${m.text}
+        </div>
+      `).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function sendLiveDMReply() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text || !ACTIVE_DM_LEAD) return;
+      input.value = '';
+
+      const res = await fetch('/api/dm-mediate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lead_state: ACTIVE_DM_LEAD,
+          buyer_message: text
+        })
+      });
+      const data = await res.json();
+      ACTIVE_DM_LEAD = data.lead_state;
+      renderChatWindow();
+    }
+
+    function playVoiceCall(index, fromGolden) {
+      stopSpeech();
+      const list = fromGolden ? APP_STATE.phase3_golden_leads : APP_STATE.phase3_all_voice;
+      const lead = list[index];
+      if (!lead || !lead.voice_transcript) return;
+
+      if (!('speechSynthesis' in window)) {
+        alert('Browser Speech Synthesis not supported in this browser.');
+        return;
+      }
+
+      lead.voice_transcript.forEach(turn => {
+        const utter = new SpeechSynthesisUtterance(turn.text);
+        utter.rate = 1.04;
+        utter.pitch = turn.speaker === 'AI_VOICE_AGENT' ? 1.08 : 0.92;
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function openDossierModal(index) {
+      const lead = APP_STATE.phase3_golden_leads[index];
+      document.getElementById('modalTitle').textContent =
+        `Golden Lead Dossier — ${lead.full_name} (@${lead.username})`;
+
+      const dmHtml = (lead.chat_history || []).map(m => `
+        <div style="margin-bottom:8px; font-size:13px;">
+          <strong style="color:${m.sender === 'AI_MEDIATOR' ? 'var(--accent)' : 'var(--amber)'}">
+            ${m.sender === 'AI_MEDIATOR' ? '🤖 AI DM Mediator:' : '👤 Buyer:'}
+          </strong> ${m.text}
+        </div>
+      `).join('');
+
+      const voiceHtml = (lead.voice_transcript || []).map(t => `
+        <div style="margin-bottom:8px; font-size:13px;">
+          <strong style="color:${t.speaker === 'AI_VOICE_AGENT' ? 'var(--green)' : 'var(--amber)'}">
+            ${t.speaker === 'AI_VOICE_AGENT' ? '📞 AI Pre-Call Assistant:' : '🗣️ Buyer on Phone:'}
+          </strong> ${t.text}
+        </div>
+      `).join('');
+
+      document.getElementById('modalContent').innerHTML = `
+        <div style="background:#090d16; padding:14px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; font-size:13px;">
+          <div><strong>Original Comment on ${lead.snatched_from}:</strong> "${lead.original_comment}"</div>
+          <div style="margin-top:6px;"><strong>Verified Phone:</strong> ${lead.phone_number} • <strong>Budget:</strong> ${lead.verified_budget}</div>
+        </div>
+        <h4 style="margin-bottom:8px; color:var(--accent);">Phase 2: Instagram DM Mediation Log</h4>
+        <div style="background:#090d16; padding:14px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px;">
+          ${dmHtml}
+        </div>
+        <h4 style="margin-bottom:8px; color:var(--green);">Phase 3: 60-Second AI Voice Pre-Call Transcript</h4>
+        <div style="background:#090d16; padding:14px; border-radius:10px; border:1px solid var(--border);">
+          ${voiceHtml}
+        </div>
+      `;
+      document.getElementById('transcriptModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('transcriptModal').classList.remove('open');
+    }
+
+    async function updateDealStatus(username, deal_status) {
+      await fetch('/api/update-lead-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, deal_status })
+      });
+    }
+
+    async function saveClientConfig() {
+      const msg = document.getElementById('saveMsg');
+      msg.textContent = 'Updating pipeline for new client...';
+      const handles = document.getElementById('cfgCompetitors').value.split(',').map(s => s.trim().replace('@', '')).filter(Boolean);
+      const newConfig = JSON.parse(JSON.stringify(APP_STATE.config));
+      newConfig.client_profile.company_name = document.getElementById('cfgCompany').value.trim();
+      newConfig.client_profile.niche = document.getElementById('cfgNiche').value.trim();
+      newConfig.client_profile.core_offer = document.getElementById('cfgOffer').value.trim();
+      newConfig.competitors = handles.map(h => ({ handle: h, platform: 'instagram', category: 'Competitor' }));
+
+      await fetch('/api/save-config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ config: newConfig })
+      });
+      ACTIVE_DM_LEAD = null;
+      await loadState();
+      msg.textContent = '✔ Saved & Re-generated all DM hooks & Voice Pre-Calls!';
+      setTimeout(() => { msg.textContent = ''; }, 4000);
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
