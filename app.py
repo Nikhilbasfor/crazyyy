@@ -13,6 +13,7 @@ from notifier import FirstContactDispatcher
 from dm_mediator import InDMMediator
 from voice_agent import VoicePreCallAgent
 from crm_sync import GoldenLeadsCRMSync
+from pitch_generator import TrojanHorsePitchGenerator
 from phase1_radar import run_phase1_pipeline
 from phase2_mediator import run_phase2_pipeline
 from phase3_voice import run_phase3_pipeline
@@ -67,6 +68,27 @@ class LeadSniperDashboardHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path.startswith("/audit/"):
+            audit_html = (STATIC_DIR / "audit.html").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(audit_html)))
+            self.end_headers()
+            self.wfile.write(audit_html)
+            return
+
+        if parsed.path.startswith("/api/pitch/"):
+            slug = parsed.path.split("/")[-1]
+            generator = TrojanHorsePitchGenerator(BASE_DIR)
+            pitch = generator.get_pitch_by_slug(slug)
+            if pitch:
+                return self._send_json(pitch)
+            return self._send_json({"error": "Pitch not found"}, status=404)
+
+        if parsed.path == "/api/pitches":
+            generator = TrojanHorsePitchGenerator(BASE_DIR)
+            return self._send_json({"pitches": generator.get_all_pitches()})
+
         if parsed.path == "/api/state":
             config = load_json_file(BASE_DIR / "targets.json", {})
             all_analyzed = load_json_file(OUTPUT_DIR / "phase1_all_comments.json", [])
@@ -180,6 +202,26 @@ class LeadSniperDashboardHandler(SimpleHTTPRequestHandler):
             with open(golden_path, "w", encoding="utf-8") as f:
                 json.dump(golden_leads, f, indent=2, ensure_ascii=False)
             return self._send_json({"ok": True, "golden_leads": golden_leads})
+
+        # 6. Generate Trojan Horse Client Pitch Audit
+        if parsed.path == "/api/generate-pitch":
+            generator = TrojanHorsePitchGenerator(BASE_DIR)
+            prospect_company = body.get("prospect_company", "Apex Luxury Studio")
+            owner_name = body.get("prospect_owner_name", "Founder")
+            niche = body.get("niche", "Turnkey Interiors")
+            city = body.get("city", "Mumbai")
+            competitors = body.get("competitors", ["livspace", "homelane_india"])
+            avg_ticket = body.get("avg_ticket_value", "₹20 Lakhs / $25,000")
+
+            audit = generator.generate_audit(
+                prospect_company=prospect_company,
+                prospect_owner_name=owner_name,
+                niche=niche,
+                city=city,
+                competitors=competitors,
+                avg_ticket_value=avg_ticket,
+            )
+            return self._send_json({"audit": audit})
 
         return self._send_json({"error": "Unknown endpoint"}, status=404)
 
