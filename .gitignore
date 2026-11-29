@@ -1,8 +1,16 @@
 # Environment secrets (NEVER COMMIT API KEYS)
 .env
+**/.env
+
+# Local databases
+*.db
+*.sqlite3
+**/*.db
+**/*.sqlite3
 
 # Python bytecode & cache
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.so
@@ -14,4 +22,4 @@ venv/
 ENV/
 
 # Output artifacts
-output/*.csv
+**/output/*.csv
