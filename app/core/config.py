@@ -21,6 +21,16 @@ class Settings:
         url = self.DATABASE_URL
         if url.startswith("postgres://"):
             url = url.replace("postgres://", "postgresql://", 1)
+        if url.startswith("postgresql://"):
+            try:
+                import psycopg  # noqa: F401
+                return url.replace("postgresql://", "postgresql+psycopg://", 1)
+            except ImportError:
+                try:
+                    import psycopg2  # noqa: F401
+                    return url.replace("postgresql://", "postgresql+psycopg2://", 1)
+                except ImportError:
+                    return url
         return url
 
 
