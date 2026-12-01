@@ -68,16 +68,16 @@ export function OutboundPage() {
   const [smtpOpen, setSmtpOpen] = useState(false);
   const [testingSmtpId, setTestingSmtpId] = useState<number | null>(null);
   const [smtpForm, setSmtpForm] = useState({
-    label: "",
+    label: "Brevo HTTPS API (300/day Free)",
     from_name: "",
     from_email: "",
-    smtp_host: "smtp-relay.brevo.com",
-    smtp_port: 587,
-    smtp_username: "",
+    smtp_host: "api.brevo.com",
+    smtp_port: 443,
+    smtp_username: "api-key",
     smtp_password: "",
     use_tls: true,
-    daily_limit: 100,
-    delay_seconds: 30,
+    daily_limit: 250,
+    delay_seconds: 20,
   });
 
   useEffect(() => {
@@ -261,36 +261,39 @@ export function OutboundPage() {
     }
   };
 
-  const applySmtpPreset = (provider: "brevo" | "gmail" | "outlook") => {
-    if (provider === "brevo") {
+  const applySmtpPreset = (provider: "brevo_api" | "resend_api" | "gmail") => {
+    if (provider === "brevo_api") {
       setSmtpForm((f) => ({
         ...f,
-        label: "Brevo Free (300/day)",
-        smtp_host: "smtp-relay.brevo.com",
-        smtp_port: 587,
+        label: "Brevo HTTPS API (300/day Free)",
+        smtp_host: "api.brevo.com",
+        smtp_port: 443,
+        smtp_username: "api-key",
         use_tls: true,
         daily_limit: 250,
-        delay_seconds: 25,
+        delay_seconds: 20,
       }));
-    } else if (provider === "gmail") {
+    } else if (provider === "resend_api") {
       setSmtpForm((f) => ({
         ...f,
-        label: "Gmail App Password",
-        smtp_host: "smtp.gmail.com",
-        smtp_port: 587,
+        label: "Resend HTTPS API (100/day Free)",
+        smtp_host: "api.resend.com",
+        smtp_port: 443,
+        smtp_username: "api-key",
         use_tls: true,
-        daily_limit: 50,
-        delay_seconds: 60,
+        daily_limit: 100,
+        delay_seconds: 25,
       }));
     } else {
       setSmtpForm((f) => ({
         ...f,
-        label: "Outlook / Office 365",
-        smtp_host: "smtp.office365.com",
+        label: "Gmail App Password (SMTP)",
+        smtp_host: "smtp.gmail.com",
         smtp_port: 587,
+        smtp_username: f.from_email || "",
         use_tls: true,
-        daily_limit: 80,
-        delay_seconds: 45,
+        daily_limit: 50,
+        delay_seconds: 60,
       }));
     }
   };
@@ -970,35 +973,35 @@ export function OutboundPage() {
         </form>
       </SlideOver>
 
-      {/* Connect SMTP Slide-Over */}
+      {/* Connect SMTP / HTTPS API Slide-Over */}
       <SlideOver
         open={smtpOpen}
         onClose={() => setSmtpOpen(false)}
-        title="Connect SMTP Sending Inbox"
-        subtitle="Zero-cost outbound delivery using Brevo (300/day free) or Gmail App Password."
+        title="Connect Sending Inbox"
+        subtitle="Recommended on Render Free Tier: Brevo HTTPS API (300/day free, port 443 — never blocked)."
       >
         <form onSubmit={handleSaveSmtp} className="space-y-4">
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => applySmtpPreset("brevo")}
+              onClick={() => applySmtpPreset("brevo_api")}
               className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300"
             >
-              Brevo Preset (300/day free)
+              Brevo HTTPS API (300/day Free · Recommended)
+            </button>
+            <button
+              type="button"
+              onClick={() => applySmtpPreset("resend_api")}
+              className="rounded-md border border-white/10 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300"
+            >
+              Resend HTTPS API (100/day Free)
             </button>
             <button
               type="button"
               onClick={() => applySmtpPreset("gmail")}
               className="rounded-md border border-white/10 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300"
             >
-              Gmail App Password
-            </button>
-            <button
-              type="button"
-              onClick={() => applySmtpPreset("outlook")}
-              className="rounded-md border border-white/10 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300"
-            >
-              Outlook / 365
+              Gmail SMTP (IPv4)
             </button>
           </div>
 
