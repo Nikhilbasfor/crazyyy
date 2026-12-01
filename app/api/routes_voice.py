@@ -1,3 +1,4 @@
+import base64
 import json
 import uuid
 from datetime import datetime, timezone
@@ -90,9 +91,18 @@ async def public_voice_demo_turn(payload: PublicVoiceDemoRequest):
         transcript=payload.transcript,
         caller_message=payload.message.strip(),
     )
+    audio_b64 = ""
+    try:
+        mp3 = await synthesize_neural_speech(result["reply"], payload.ai_voice_id)
+        if mp3:
+            audio_b64 = base64.b64encode(mp3).decode("ascii")
+    except Exception:
+        audio_b64 = ""
+
     return {
         "reply": result["reply"],
         "voice_id": payload.ai_voice_id,
+        "audio_b64": audio_b64,
         "extracted": {
             "caller_name": result["caller_name"],
             "caller_phone": result["caller_phone"],
@@ -107,7 +117,7 @@ async def public_voice_demo_turn(payload: PublicVoiceDemoRequest):
 
 
 @router.post("/api/voice/session/start")
-def start_voice_session(payload: VoiceSessionStartRequest, db: Session = Depends(get_db)):
+async def start_voice_session(payload: VoiceSessionStartRequest, db: Session = Depends(get_db)):
     client: Optional[Client] = None
     if payload.client_id:
         client = db.query(Client).filter(Client.id == payload.client_id).first()
@@ -134,13 +144,23 @@ def start_voice_session(payload: VoiceSessionStartRequest, db: Session = Depends
     db.commit()
     db.refresh(call_log)
 
+    voice_id = client.ai_voice_id or "en-US-AvaNeural"
+    audio_b64 = ""
+    try:
+        mp3 = await synthesize_neural_speech(greeting, voice_id)
+        if mp3:
+            audio_b64 = base64.b64encode(mp3).decode("ascii")
+    except Exception:
+        audio_b64 = ""
+
     return {
         "session_id": session_id,
         "call_id": call_log.id,
         "client_name": client.name,
         "persona_name": client.ai_persona_name or "Ava",
-        "voice_id": client.ai_voice_id or "en-US-AvaNeural",
+        "voice_id": voice_id,
         "greeting": greeting,
+        "audio_b64": audio_b64,
     }
 
 
@@ -205,9 +225,19 @@ async def voice_session_turn(payload: VoiceTurnRequest, db: Session = Depends(ge
     db.commit()
     db.refresh(call_log)
 
+    voice_id = client.ai_voice_id or "en-US-AvaNeural"
+    audio_b64 = ""
+    try:
+        mp3 = await synthesize_neural_speech(ai_res["reply"], voice_id)
+        if mp3:
+            audio_b64 = base64.b64encode(mp3).decode("ascii")
+    except Exception:
+        audio_b64 = ""
+
     return {
         "reply": ai_res["reply"],
-        "voice_id": client.ai_voice_id or "en-US-AvaNeural",
+        "voice_id": voice_id,
+        "audio_b64": audio_b64,
         "should_end_call": ai_res["should_end_call"],
         "call": _serialize_call(call_log),
     }
@@ -542,12 +572,21 @@ def embeddable_voice_widget(client_slug: str, request: Request, db: Session = De
     if (!SR) {{ alert('Voice input requires Chrome or Edge.'); return; }}
     const rec = new SR();
     rec.lang = 'en-US';
+    rec.continuous = false;
+    rec.interimResults = true;
+    let latest = '';
     micBtn.textContent = 'Listening...';
     rec.onresult = (e) => {{
-      micBtn.textContent = 'Mic';
-      send(e.results[0][0].transcript);
+      let txt = '';
+      for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+      latest = txt.trim();
+      input.value = latest;
     }};
     rec.onerror = () => {{ micBtn.textContent = 'Mic'; }};
+    rec.onend = () => {{
+      micBtn.textContent = 'Mic';
+      if (latest) send(latest);
+    }};
     rec.start();
   }};
 }})();

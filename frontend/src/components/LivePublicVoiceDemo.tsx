@@ -86,6 +86,7 @@ export function LivePublicVoiceDemo() {
   });
 
   const recRef = useRef<any>(null);
+  const inFlightRef = useRef(false);
   const logEndRef = useRef<HTMLDivElement>(null);
 
   const selectPreset = (idx: number) => {
@@ -137,7 +138,8 @@ export function LivePublicVoiceDemo() {
 
   const sendMessage = async (text: string) => {
     const clean = text.trim();
-    if (!clean || waveState === "thinking") return;
+    if (!clean || inFlightRef.current) return;
+    inFlightRef.current = true;
     if (!inCall) setInCall(true);
 
     const nextHistory: TranscriptEntry[] = [...transcript, { role: "caller", text: clean }];
@@ -176,7 +178,8 @@ export function LivePublicVoiceDemo() {
           res.reply,
           res.voice_id || voiceId,
           () => setWaveState("speaking"),
-          () => setWaveState("idle")
+          () => setWaveState("idle"),
+          res.audio_b64
         );
       } else {
         setWaveState("idle");
@@ -184,6 +187,8 @@ export function LivePublicVoiceDemo() {
     } catch (err) {
       setWaveState("idle");
       toast.error(err instanceof Error ? err.message : "Could not reach AI receptionist.");
+    } finally {
+      inFlightRef.current = false;
     }
   };
 
@@ -194,9 +199,9 @@ export function LivePublicVoiceDemo() {
       } catch {
         // ignore
       }
-      setWaveState("idle");
       return;
     }
+    if (inFlightRef.current) return;
 
     const SR = getSpeechRecognition();
     if (!SR) {
@@ -205,24 +210,46 @@ export function LivePublicVoiceDemo() {
     }
 
     stopActiveAudio();
+    try {
+      recRef.current?.abort?.();
+    } catch {
+      // ignore
+    }
+
     const rec = new SR();
     rec.lang = voiceId.startsWith("en-GB") ? "en-GB" : "en-US";
-    rec.interimResults = false;
+    rec.continuous = false;
+    rec.interimResults = true;
     rec.maxAlternatives = 1;
     recRef.current = rec;
 
+    let capturedTranscript = "";
+    let committed = false;
+
     setWaveState("listening");
     rec.onresult = (event: any) => {
-      const spoken = event.results?.[0]?.[0]?.transcript || "";
-      if (spoken) sendMessage(spoken);
-      else setWaveState("idle");
+      let full = "";
+      for (let i = 0; i < event.results.length; i++) {
+        full += event.results[i][0].transcript;
+      }
+      capturedTranscript = full.trim();
+      setInputText(capturedTranscript);
     };
-    rec.onerror = () => {
-      setWaveState("idle");
-      toast.error("Microphone capture cancelled or blocked.");
+    rec.onerror = (ev: any) => {
+      if (ev?.error !== "aborted" && ev?.error !== "no-speech") {
+        toast.error("Microphone capture cancelled or blocked.");
+      }
+      setWaveState((curr) => (curr === "listening" ? "idle" : curr));
     };
     rec.onend = () => {
-      setWaveState((curr) => (curr === "listening" ? "idle" : curr));
+      if (committed) return;
+      committed = true;
+      recRef.current = null;
+      if (capturedTranscript) {
+        sendMessage(capturedTranscript);
+      } else {
+        setWaveState((curr) => (curr === "listening" ? "idle" : curr));
+      }
     };
     rec.start();
   };

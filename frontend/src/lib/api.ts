@@ -34,10 +34,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-// Active audio handle so overlapping playback is prevented
+// Active audio handle + sequence token so overlapping playback is impossible
 let activeAudio: HTMLAudioElement | null = null;
+let speechSeq = 0;
 
 export function stopActiveAudio() {
+  speechSeq += 1;
   if (activeAudio) {
     activeAudio.pause();
     activeAudio.currentTime = 0;
@@ -52,56 +54,73 @@ export async function speakNeural(
   text: string,
   voiceId = "en-US-AvaNeural",
   onStart?: () => void,
-  onEnd?: () => void
+  onEnd?: () => void,
+  inlineBase64?: string
 ): Promise<void> {
   stopActiveAudio();
+  const mySeq = speechSeq;
   if (!text.trim()) {
     onEnd?.();
     return;
   }
 
   try {
-    const res = await fetch("/api/voice/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, voice_id: voiceId }),
-    });
-    if (!res.ok) throw new Error("TTS HTTP error");
+    let url = "";
+    if (inlineBase64) {
+      const bin = atob(inlineBase64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: "audio/mpeg" });
+      url = URL.createObjectURL(blob);
+    } else {
+      const res = await fetch("/api/voice/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, voice_id: voiceId }),
+      });
+      if (!res.ok) throw new Error("TTS HTTP error");
+      if (mySeq !== speechSeq) return; // superseded by newer speech or hangup
+      const blob = await res.blob();
+      if (mySeq !== speechSeq) return;
+      url = URL.createObjectURL(blob);
+    }
 
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
+    if (mySeq !== speechSeq) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+
     const audio = new Audio(url);
     activeAudio = audio;
 
     await new Promise<void>((resolve) => {
-      audio.onplay = () => onStart?.();
-      audio.onended = () => {
+      const cleanup = () => {
         URL.revokeObjectURL(url);
-        activeAudio = null;
-        onEnd?.();
+        if (activeAudio === audio) activeAudio = null;
+        if (mySeq === speechSeq) onEnd?.();
         resolve();
       };
-      audio.onerror = () => {
-        URL.revokeObjectURL(url);
-        activeAudio = null;
-        onEnd?.();
-        resolve();
+      audio.onplay = () => {
+        if (mySeq === speechSeq) onStart?.();
       };
-      audio.play().catch(() => {
-        URL.revokeObjectURL(url);
-        activeAudio = null;
-        onEnd?.();
-        resolve();
-      });
+      audio.onended = cleanup;
+      audio.onerror = cleanup;
+      audio.play().catch(cleanup);
     });
   } catch {
-    // Graceful browser Web Speech fallback if TTS endpoint is offline
+    if (mySeq !== speechSeq) return;
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       const utter = new SpeechSynthesisUtterance(text);
       utter.rate = 1.03;
-      utter.onstart = () => onStart?.();
-      utter.onend = () => onEnd?.();
-      utter.onerror = () => onEnd?.();
+      utter.onstart = () => {
+        if (mySeq === speechSeq) onStart?.();
+      };
+      utter.onend = () => {
+        if (mySeq === speechSeq) onEnd?.();
+      };
+      utter.onerror = () => {
+        if (mySeq === speechSeq) onEnd?.();
+      };
       window.speechSynthesis.speak(utter);
     } else {
       onEnd?.();
@@ -252,6 +271,7 @@ export const api = {
     request<{
       reply: string;
       voice_id: string;
+      audio_b64?: string;
       should_end_call: boolean;
       extracted: {
         caller_name: string;
@@ -275,6 +295,7 @@ export const api = {
       persona_name: string;
       voice_id: string;
       greeting: string;
+      audio_b64?: string;
     }>("/api/voice/session/start", {
       method: "POST",
       body: JSON.stringify(payload),
@@ -284,6 +305,7 @@ export const api = {
     request<{
       reply: string;
       voice_id: string;
+      audio_b64?: string;
       should_end_call: boolean;
       call: CallLog;
     }>("/api/voice/session/turn", {

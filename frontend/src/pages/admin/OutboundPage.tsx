@@ -1060,6 +1060,7 @@ export function OutboundPage() {
               <label className="block text-xs text-zinc-400 mb-1">SMTP Username *</label>
               <input
                 required
+                autoComplete="off"
                 value={smtpForm.smtp_username}
                 onChange={(e) => setSmtpForm({ ...smtpForm, smtp_username: e.target.value })}
                 className="h-9 w-full rounded-lg border border-white/10 bg-zinc-950 px-3 font-mono text-xs text-zinc-100 outline-none"
@@ -1070,6 +1071,7 @@ export function OutboundPage() {
               <input
                 required
                 type="password"
+                autoComplete="new-password"
                 value={smtpForm.smtp_password}
                 onChange={(e) => setSmtpForm({ ...smtpForm, smtp_password: e.target.value })}
                 className="h-9 w-full rounded-lg border border-white/10 bg-zinc-950 px-3 font-mono text-xs text-zinc-100 outline-none"

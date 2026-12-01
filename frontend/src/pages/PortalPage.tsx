@@ -58,6 +58,7 @@ export function PortalPage() {
   const [waveState, setWaveState] = useState<"idle" | "listening" | "thinking" | "speaking">("idle");
   const [msgText, setMsgText] = useState("");
   const recRef = useRef<any>(null);
+  const inFlightRef = useRef(false);
 
   const loadDashboard = async () => {
     const res = await api.portalDashboard(slug);
@@ -150,7 +151,8 @@ export function PortalPage() {
         res.greeting,
         res.voice_id,
         () => setWaveState("speaking"),
-        () => setWaveState("idle")
+        () => setWaveState("idle"),
+        res.audio_b64
       );
     } catch {
       setWaveState("idle");
@@ -159,25 +161,38 @@ export function PortalPage() {
   };
 
   const sendTestTurn = async (text: string) => {
-    if (!text.trim() || !sessionId || waveState === "thinking") return;
+    if (!text.trim() || !sessionId || inFlightRef.current) return;
+    inFlightRef.current = true;
     setMsgText("");
     setWaveState("thinking");
     try {
       const res = await api.sendVoiceTurn(sessionId, text.trim());
       setLiveCall(res.call);
-      await loadDashboard();
+      loadDashboard().catch(() => {});
       await speakNeural(
         res.reply,
         res.voice_id,
         () => setWaveState("speaking"),
-        () => setWaveState("idle")
+        () => setWaveState("idle"),
+        res.audio_b64
       );
     } catch {
       setWaveState("idle");
+    } finally {
+      inFlightRef.current = false;
     }
   };
 
   const toggleMic = () => {
+    if (waveState === "listening") {
+      try {
+        recRef.current?.stop();
+      } catch {
+        // ignore
+      }
+      return;
+    }
+    if (inFlightRef.current) return;
     const SR = getSpeechRecognition();
     if (!SR) {
       toast.info("Live mic requires Chrome or Edge");
@@ -186,14 +201,26 @@ export function PortalPage() {
     stopActiveAudio();
     const rec = new SR();
     rec.lang = "en-US";
+    rec.continuous = false;
+    rec.interimResults = true;
     recRef.current = rec;
+    let captured = "";
+    let committed = false;
     setWaveState("listening");
     rec.onresult = (e: any) => {
-      const txt = e.results?.[0]?.[0]?.transcript || "";
-      if (txt) sendTestTurn(txt);
-      else setWaveState("idle");
+      let full = "";
+      for (let i = 0; i < e.results.length; i++) full += e.results[i][0].transcript;
+      captured = full.trim();
+      setMsgText(captured);
     };
-    rec.onerror = () => setWaveState("idle");
+    rec.onerror = () => setWaveState((curr) => (curr === "listening" ? "idle" : curr));
+    rec.onend = () => {
+      if (committed) return;
+      committed = true;
+      recRef.current = null;
+      if (captured) sendTestTurn(captured);
+      else setWaveState((curr) => (curr === "listening" ? "idle" : curr));
+    };
     rec.start();
   };
 
