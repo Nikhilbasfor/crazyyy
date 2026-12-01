@@ -58,7 +58,13 @@ async def serve_spa(full_path: str, request: Request):
 
     index_html = DIST_DIR / "index.html"
     if index_html.is_file():
-        return FileResponse(str(index_html))
+        return FileResponse(
+            str(index_html),
+            headers={
+                "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                "Pragma": "no-cache",
+            },
+        )
 
     return JSONResponse(
         {

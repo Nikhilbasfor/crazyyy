@@ -117,34 +117,45 @@ async def public_voice_demo_turn(payload: PublicVoiceDemoRequest):
 
 
 @router.post("/api/voice/session/start")
-async def start_voice_session(payload: VoiceSessionStartRequest, db: Session = Depends(get_db)):
-    client: Optional[Client] = None
-    if payload.client_id:
-        client = db.query(Client).filter(Client.id == payload.client_id).first()
-    elif payload.client_slug:
-        client = db.query(Client).filter(Client.slug == payload.client_slug).first()
+async def start_voice_session(payload: VoiceSessionStartRequest):
+    from app.db.database import SessionLocal
 
-    if not client:
-        raise HTTPException(status_code=404, detail="Client workspace not found.")
+    db = SessionLocal()
+    try:
+        client: Optional[Client] = None
+        if payload.client_id:
+            client = db.query(Client).filter(Client.id == payload.client_id).first()
+        elif payload.client_slug:
+            client = db.query(Client).filter(Client.slug == payload.client_slug).first()
 
-    session_id = f"call_{uuid.uuid4().hex[:14]}"
-    greeting = get_client_greeting(client)
-    now_iso = datetime.now(timezone.utc).isoformat()
-    initial_transcript = [{"role": "assistant", "text": greeting, "timestamp": now_iso}]
+        if not client:
+            raise HTTPException(status_code=404, detail="Client workspace not found.")
 
-    call_log = CallLog(
-        client_id=client.id,
-        session_id=session_id,
-        channel=payload.channel or "web_demo",
-        caller_phone=payload.caller_phone.strip(),
-        outcome="in_progress",
-        transcript_json=json.dumps(initial_transcript),
-    )
-    db.add(call_log)
-    db.commit()
-    db.refresh(call_log)
+        session_id = f"call_{uuid.uuid4().hex[:14]}"
+        greeting = get_client_greeting(client)
+        now_iso = datetime.now(timezone.utc).isoformat()
+        initial_transcript = [{"role": "assistant", "text": greeting, "timestamp": now_iso}]
 
-    voice_id = client.ai_voice_id or "en-US-AvaNeural"
+        call_log = CallLog(
+            client_id=client.id,
+            session_id=session_id,
+            channel=payload.channel or "web_demo",
+            caller_phone=payload.caller_phone.strip(),
+            outcome="in_progress",
+            transcript_json=json.dumps(initial_transcript),
+        )
+        db.add(call_log)
+        db.commit()
+        db.refresh(call_log)
+
+        call_id = call_log.id
+        client_name = client.name
+        persona_name = client.ai_persona_name or "Ava"
+        voice_id = client.ai_voice_id or "en-US-AvaNeural"
+    finally:
+        db.close()
+
+    # Synthesize speech AFTER closing DB connection so Supabase slots stay free
     audio_b64 = ""
     try:
         mp3 = await synthesize_neural_speech(greeting, voice_id)
@@ -155,9 +166,9 @@ async def start_voice_session(payload: VoiceSessionStartRequest, db: Session = D
 
     return {
         "session_id": session_id,
-        "call_id": call_log.id,
-        "client_name": client.name,
-        "persona_name": client.ai_persona_name or "Ava",
+        "call_id": call_id,
+        "client_name": client_name,
+        "persona_name": persona_name,
         "voice_id": voice_id,
         "greeting": greeting,
         "audio_b64": audio_b64,
@@ -165,67 +176,41 @@ async def start_voice_session(payload: VoiceSessionStartRequest, db: Session = D
 
 
 @router.post("/api/voice/session/turn")
-async def voice_session_turn(payload: VoiceTurnRequest, db: Session = Depends(get_db)):
-    call_log = db.query(CallLog).filter(CallLog.session_id == payload.session_id).first()
-    if not call_log:
-        raise HTTPException(status_code=404, detail="Call session not found.")
-    client = db.query(Client).filter(Client.id == call_log.client_id).first()
-    if not client:
-        raise HTTPException(status_code=404, detail="Client not found.")
+async def voice_session_turn(payload: VoiceTurnRequest):
+    from app.db.database import SessionLocal
 
-    transcript: List[Dict[str, Any]] = json.loads(call_log.transcript_json or "[]")
+    # 1. Read session & client profile, then immediately release DB connection
+    db = SessionLocal()
+    try:
+        call_log = db.query(CallLog).filter(CallLog.session_id == payload.session_id).first()
+        if not call_log:
+            raise HTTPException(status_code=404, detail="Call session not found.")
+        client = db.query(Client).filter(Client.id == call_log.client_id).first()
+        if not client:
+            raise HTTPException(status_code=404, detail="Client not found.")
+
+        transcript: List[Dict[str, Any]] = json.loads(call_log.transcript_json or "[]")
+        voice_id = client.ai_voice_id or "en-US-AvaNeural"
+        profile = {
+            "name": client.name,
+            "industry": client.industry,
+            "city": client.city,
+            "ai_persona_name": client.ai_persona_name,
+            "business_hours": client.business_hours,
+            "services_knowledge": client.services_knowledge,
+            "booking_link": client.booking_link,
+        }
+    finally:
+        db.close()
+
+    # 2. Run Gemini + Neural TTS with ZERO open DB connections
     now_iso = datetime.now(timezone.utc).isoformat()
-
-    profile = {
-        "name": client.name,
-        "industry": client.industry,
-        "city": client.city,
-        "ai_persona_name": client.ai_persona_name,
-        "business_hours": client.business_hours,
-        "services_knowledge": client.services_knowledge,
-        "booking_link": client.booking_link,
-    }
-
     ai_res = await process_receptionist_turn(
         client_profile=profile,
         transcript=transcript,
         caller_message=payload.message.strip(),
     )
 
-    transcript.append({"role": "caller", "text": payload.message.strip(), "timestamp": now_iso})
-    transcript.append({"role": "assistant", "text": ai_res["reply"], "timestamp": datetime.now(timezone.utc).isoformat()})
-
-    call_log.transcript_json = json.dumps(transcript)
-    if ai_res["caller_name"]:
-        call_log.caller_name = ai_res["caller_name"][:160]
-    if ai_res["caller_phone"]:
-        call_log.caller_phone = ai_res["caller_phone"][:80]
-    if ai_res["caller_email"]:
-        call_log.caller_email = ai_res["caller_email"][:200]
-    if ai_res["intent_summary"]:
-        call_log.intent_summary = ai_res["intent_summary"]
-    if ai_res["urgency"] in ("low", "medium", "high", "emergency"):
-        call_log.urgency = ai_res["urgency"]
-    if ai_res["booked_slot"]:
-        call_log.booked_slot = ai_res["booked_slot"][:160]
-    if ai_res["outcome"] in ("in_progress", "qualified", "booked", "answered"):
-        call_log.outcome = ai_res["outcome"]
-
-    if call_log.created_at:
-        created = call_log.created_at
-        if created.tzinfo is None:
-            created = created.replace(tzinfo=timezone.utc)
-        call_log.duration_seconds = max(1, int((datetime.now(timezone.utc) - created).total_seconds()))
-
-    if call_log.outcome in ("booked", "qualified") and not call_log.notified and client.notification_webhook:
-        sent = await send_lead_webhook_alert(client, call_log)
-        if sent:
-            call_log.notified = True
-
-    db.commit()
-    db.refresh(call_log)
-
-    voice_id = client.ai_voice_id or "en-US-AvaNeural"
     audio_b64 = ""
     try:
         mp3 = await synthesize_neural_speech(ai_res["reply"], voice_id)
@@ -234,12 +219,67 @@ async def voice_session_turn(payload: VoiceTurnRequest, db: Session = Depends(ge
     except Exception:
         audio_b64 = ""
 
+    # 3. Persist updated transcript & extracted lead in one brief DB transaction
+    db = SessionLocal()
+    try:
+        call_log = db.query(CallLog).filter(CallLog.session_id == payload.session_id).first()
+        if not call_log:
+            raise HTTPException(status_code=404, detail="Call session not found.")
+        client = db.query(Client).filter(Client.id == call_log.client_id).first()
+
+        fresh_transcript: List[Dict[str, Any]] = json.loads(call_log.transcript_json or "[]")
+        fresh_transcript.append({"role": "caller", "text": payload.message.strip(), "timestamp": now_iso})
+        fresh_transcript.append({"role": "assistant", "text": ai_res["reply"], "timestamp": datetime.now(timezone.utc).isoformat()})
+        call_log.transcript_json = json.dumps(fresh_transcript)
+
+        if ai_res["caller_name"]:
+            call_log.caller_name = ai_res["caller_name"][:160]
+        if ai_res["caller_phone"]:
+            call_log.caller_phone = ai_res["caller_phone"][:80]
+        if ai_res["caller_email"]:
+            call_log.caller_email = ai_res["caller_email"][:200]
+        if ai_res["intent_summary"]:
+            call_log.intent_summary = ai_res["intent_summary"]
+        if ai_res["urgency"] in ("low", "medium", "high", "emergency"):
+            call_log.urgency = ai_res["urgency"]
+        if ai_res["booked_slot"]:
+            call_log.booked_slot = ai_res["booked_slot"][:160]
+        if ai_res["outcome"] in ("in_progress", "qualified", "booked", "answered"):
+            call_log.outcome = ai_res["outcome"]
+
+        if call_log.created_at:
+            created = call_log.created_at
+            if created.tzinfo is None:
+                created = created.replace(tzinfo=timezone.utc)
+            call_log.duration_seconds = max(1, int((datetime.now(timezone.utc) - created).total_seconds()))
+
+        should_notify = bool(
+            client and call_log.outcome in ("booked", "qualified") and not call_log.notified and client.notification_webhook
+        )
+        db.commit()
+        db.refresh(call_log)
+        serialized = _serialize_call(call_log)
+    finally:
+        db.close()
+
+    if should_notify and client:
+        sent = await send_lead_webhook_alert(client, call_log)
+        if sent:
+            db = SessionLocal()
+            try:
+                row = db.query(CallLog).filter(CallLog.session_id == payload.session_id).first()
+                if row:
+                    row.notified = True
+                    db.commit()
+            finally:
+                db.close()
+
     return {
         "reply": ai_res["reply"],
         "voice_id": voice_id,
         "audio_b64": audio_b64,
         "should_end_call": ai_res["should_end_call"],
-        "call": _serialize_call(call_log),
+        "call": serialized,
     }
 
 

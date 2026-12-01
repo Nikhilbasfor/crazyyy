@@ -10,10 +10,12 @@ engine_kwargs = {"pool_pre_ping": True}
 if db_url.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
 else:
+    # Keep pool compact for Supabase Session Pooler (global limit = 15 connections)
     engine_kwargs.update({
-        "pool_size": 5,
-        "max_overflow": 10,
-        "pool_recycle": 300,
+        "pool_size": 3,
+        "max_overflow": 2,
+        "pool_timeout": 15,
+        "pool_recycle": 180,
     })
 
 engine = create_engine(db_url, connect_args=connect_args, **engine_kwargs)

@@ -350,11 +350,11 @@ export function VoiceStudioPage() {
                 {waveState === "speaking"
                   ? `${simClient?.ai_persona_name || "AI"} speaking...`
                   : waveState === "listening"
-                    ? "Listening via microphone..."
+                    ? "Listening — speak your full sentence, then pause (or click mic to send)..."
                     : waveState === "thinking"
-                      ? "Generating response & saving to Supabase..."
+                      ? "Generating reply..."
                       : sessionId
-                        ? `Connected · Session ${sessionId}`
+                        ? `Connected · Single-Turn Voice v1.2`
                         : "Ready — calls placed here save live to Supabase & Client Portal"}
               </span>
               <VoiceWaveform state={waveState} bars={16} className="h-8" />
